@@ -11,9 +11,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 # 1. MODEL CONFIGURATION
 # --------------------------------------------------
 
-MODEL_ID = "BinodSuman/first-fine-tune-model"
-
-HF_TOKEN = os.getenv("HF_TOKEN")
+MODEL_ID = "BinodSuman/youtube_demo_model"
 
 MAX_NEW_TOKENS = 128
 MAX_HISTORY_MESSAGES = 10
@@ -26,8 +24,7 @@ MAX_HISTORY_MESSAGES = 10
 print("Loading tokenizer...")
 
 tokenizer = AutoTokenizer.from_pretrained(
-    MODEL_ID,
-    token=HF_TOKEN
+    MODEL_ID
 )
 
 if tokenizer.pad_token_id is None:
@@ -42,7 +39,6 @@ print("Loading fine-tuned model...")
 
 model = AutoModelForCausalLM.from_pretrained(
     MODEL_ID,
-    token=HF_TOKEN,
     dtype=torch.float16
 )
 
